@@ -45,7 +45,7 @@ with tab_ver:
             fila["Idea de Regalo 4"],
         ]
         regalos_llenos = [r for r in regalos if r.strip() != ""]
-        notas = fila["Notas"].strip()
+        notas = fila["Talla / Notas"].strip()
 
         estado = f"✅ ({len(regalos_llenos)} ideas)" if regalos_llenos or notas else "⏳ Pendiente"
         expandir = (filtro != "Mostrar todos")
@@ -76,7 +76,7 @@ with tab_editar:
             regalo_2 = st.text_input("Idea de Regalo 2 🎁", value=fila_actual["Idea de Regalo 2"])
             regalo_3 = st.text_input("Idea de Regalo 3 🎁", value=fila_actual["Idea de Regalo 3"])
             regalo_4 = st.text_input("Idea de Regalo 4 🎁", value=fila_actual["Idea de Regalo 4"])
-            notas = st.text_input("Talla / Color / Link", value=fila_actual["Notas"])
+            notas = st.text_input("Talla / Color / Link", value=fila_actual["Talla / Notas"])
 
             guardado = st.form_submit_button("💾 Guardar cambios", type="primary")
 
@@ -86,7 +86,7 @@ with tab_editar:
                 df.at[idx, "Idea de Regalo 2"] = regalo_2
                 df.at[idx, "Idea de Regalo 3"] = regalo_3
                 df.at[idx, "Idea de Regalo 4"] = regalo_4
-                df.at[idx, "Notas"] = notas
+                df.at[idx, "Talla / Notas"] = notas
 
                 conn.update(worksheet="Regalos", data=df)
                 st.success(f"¡Listo, {seleccionado}! Tus ideas de regalo se guardaron correctamente.")
